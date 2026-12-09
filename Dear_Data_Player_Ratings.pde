@@ -1,328 +1,302 @@
-import java.util.Collections;
-import java.util.Comparator;
-
-ArrayList<Player> players = new ArrayList<Player>();
-Player selectedPlayer;
-float gridLeft = 50;
-float gridTop = 155;
-float cellW = 100;
-float cellH = 43;
-
-void settings() {
-  size(1100, 800);
-}
+Player[] players = new Player[100];
+int playerCount = 0;
+Player selectedPlayer = null;
 
 void setup() {
-  smooth(8);
-  textFont(createFont("Arial", 14));
-  addPlayers();
+  size(1200, 900);
+  smooth();
+  textFont(createFont("Arial", 16));
 
-  Collections.sort(players, new Comparator<Player>() {
-    public int compare(Player a, Player b) {
-      return Float.compare(b.rating, a.rating);
+  addPlayer("L. Karl", 7.12, "Bayern Munich", 18);
+  addPlayer("J. Kimmich", 7.87, "Bayern Munich", 31);
+  addPlayer("A. Pavlovic", 7.82, "Bayern Munich", 22);
+  addPlayer("N. Brown", 7.07, "Bayern Munich", 23);
+  addPlayer("J. Tah", 7.44, "Bayern Munich", 30);
+  addPlayer("M. Neuer", 7.01, "Bayern Munich", 40);
+  addPlayer("J. Urbig", 6.87, "Bayern Munich", 23);
+  addPlayer("T. Bischof", 7.38, "Bayern Munich", 21);
+  addPlayer("M. Beier", 6.88, "Borussia Dortmund", 24);
+  addPlayer("N. Schlotterbeck", 7.43, "Borussia Dortmund", 27);
+  addPlayer("W. Anton", 7.38, "Borussia Dortmund", 30);
+  addPlayer("F. Nmecha", 7.47, "Borussia Dortmund", 26);
+  addPlayer("D. Raum", 7.49, "RB Leipzig", 28);
+  addPlayer("B. Henrichs", 6.75, "RB Leipzig", 29);
+  addPlayer("R. Baku", 7.06, "RB Leipzig", 28);
+  addPlayer("B. Gruda", 7.57, "RB Leipzig", 22);
+  addPlayer("J. Burkardt", 7.64, "Eintracht Frankfurt", 26);
+  addPlayer("Y. Ebnoutalib", 7.59, "Eintracht Frankfurt", 23);
+  addPlayer("R. Reitz", 6.79, "RB Leipzig", 24);
+  addPlayer("E. Baum", 6.91, "Eintracht Frankfurt", 21);
+  addPlayer("N. Atubolu", 7.05, "Eintracht Frankfurt", 24);
+  addPlayer("R. Koch", 7.31, "Eintracht Frankfurt", 30);
+  addPlayer("M. Gotze", 7.17, "Eintracht Frankfurt", 34);
+  addPlayer("D. Seimen", 6.78, "VfB Stuttgart", 21);
+  addPlayer("A. Stiller", 7.24, "VfB Stuttgart", 25);
+  addPlayer("J. Leweling", 6.72, "VfB Stuttgart", 25);
+  addPlayer("C. Fuhrich", 7.27, "VfB Stuttgart", 28);
+  addPlayer("G. Promel", 6.94, "VfB Stuttgart", 31);
+  addPlayer("M. Mittelstadt", 7.88, "VfB Stuttgart", 29);
+  addPlayer("J. Chabot", 7.34, "VfB Stuttgart", 28);
+  addPlayer("F. Jeltsch", 6.83, "VfB Stuttgart", 20);
+  addPlayer("N. Fullkrug", 7.86, "Werder Bremen", 33);
+  addPlayer("P. Tietz", 7.44, "Mainz 05", 29);
+  addPlayer("M. Krattenmacher", 6.93, "Elversburg", 21);
+  addPlayer("S. El-mala", 7.31, "FC Koln", 20);
+  addPlayer("F. Neuhaus", 7.34, "B. Monchengladbach", 29);
+  addPlayer("H. Behrens", 7.62, "Augsburg", 21);
+  addPlayer("P. Treu", 6.84, "Freiburg", 26);
+  addPlayer("D. Scherhant", 7.12, "Freiburg", 24);
+  addPlayer("T. Scheller", 7.18, "Paderborn", 24);
+  addPlayer("F. Dahmen", 7.25, "Augsburg", 28);
+  addPlayer("F. Keidel", 7.20, "Elversberg", 23);
+  addPlayer("W. Mohya", 7.07, "B. Monchengladbach", 17);
+  addPlayer("N. Amiri", 7.39, "Mainz 05", 30);
+  addPlayer("M. Rosenfelder", 6.75, "Freiburg", 23);
+  addPlayer("B. Conte", 6.93, "Hoffenheim", 23);
+  addPlayer("O. Baumann", 6.75, "Hoffenheim", 36);
+  addPlayer("K. Havertz", 7.00, "Arsenal", 27);
+  addPlayer("P. Gross", 7.50, "Brighton", 35);
+  addPlayer("V. Janelt", 7.39, "Brentford", 28);
+  addPlayer("K. Schade", 6.75, "Brentford", 25);
+  addPlayer("B. Leno", 6.74, "Fulham", 34);
+  addPlayer("M. Rohl", 6.94, "Everton", 24);
+  addPlayer("F. Wirtz", 7.64, "Liverpool", 23);
+  addPlayer("A. Stach", 6.99, "Leeds United", 28);
+  addPlayer("M. Thiaw", 7.01, "Newcastle United", 25);
+  addPlayer("L. Goretzka", 6.67, "Aston Villa", 31);
+  addPlayer("Y. Bisseck", 7.22, "Inter Milan", 26);
+  addPlayer("M. Kempf", 6.99, "Como", 31);
+  addPlayer("R. Gosens", 6.78, "Schalke", 32);
+  addPlayer("L. Karius", 6.96, "Schalke", 33);
+  addPlayer("N. Woltemade", 7.04, "Juventus", 24);
+  addPlayer("K. Adeyemi", 7.24, "Barcelona", 24);
+  addPlayer("A. Rudiger", 7.18, "Real Madrid", 33);
+  addPlayer("K. Trapp", 7.08, "Paris FC", 36);
+  addPlayer("P. Brunner", 7.20, "Monaco", 20);
+  addPlayer("T. Kehrer", 7.55, "Ajax", 30);
+  addPlayer("J. Brandt", 7.39, "Ajax", 30);
+  addPlayer("M. ter Stegen", 7.25, "Ajax", 34);
+  addPlayer("A. Nubel", 6.48, "Besiktas", 30);
+  addPlayer("K. Demirbay", 7.26, "Kasimpasa", 33);
+  addPlayer("L. Sane", 6.49, "Galatasaray", 30);
+  addPlayer("I. Gundogan", 6.35, "Galatasaray", 36);
+  addPlayer("Y. Moukoko", 6.40, "Corum FK", 22);
+  addPlayer("N. Tresoldi", 7.67, "Club Brugge", 22);
+  addPlayer("M. Reus", 7.31, "LA Galaxy", 37);
+  addPlayer("T. Muller", 7.31, "Vancouver Whitecaps", 37);
+  addPlayer("T. Werner", 7.01, "San Jose Earthquakes", 30);
+  addPlayer("J. Draxler", 7.52, "Al-Ahli", 33);
+  addPlayer("M. Ginter", 7.40, "Freiburg", 32);
+  addPlayer("N. Noll", 7.46, "Paderborn", 23);
+  addPlayer("L. Curda", 7.27, "Paderborn", 25);
+  addPlayer("M. Eggestein", 7.28, "Freiburg", 30);
+  addPlayer("M. Schwabe", 7.35, "FC Koln", 31);
+  addPlayer("M. Wolf", 7.32, "Augsburg", 31);
+  addPlayer("J. Beste", 7.05, "Freiburg", 27);
+  addPlayer("T. Krauss", 7.25, "FC Koln", 25);
+  addPlayer("M. Backhaus", 6.80, "Freiburg", 22);
+  addPlayer("A. Knauff", 7.39, "Eintracht Frankfurt", 24);
+  addPlayer("Y. Engelhardt", 7.04, "Freiburg", 25);
+  addPlayer("T. Becker", 7.10, "Schalke", 29);
+  addPlayer("J. Vagnoman", 7.15, "VfB Stuttgart", 25);
+  addPlayer("M. Hannes", 7.15, "Paderborn", 22);
+  addPlayer("M. Bulter", 7.14, "FC Koln", 33);
+  addPlayer("J. Horst", 7.12, "Paderborn", 24);
+  addPlayer("A. Kade", 7.16, "Augsburg", 22);
+  addPlayer("F. Reese", 7.92, "Wolfsburg", 29);
+  addPlayer("J. Krahl", 7.93, "Kaiserslautern", 26);
+  addPlayer("R. Fellhauer", 7.18, "Augsburg", 28);
+  addPlayer("A. Pieper", 6.99, "Werder Bremen", 28);
+
+  sortPlayers();
+
+  for (int i = 0; i < playerCount; i++) {
+    int column = i % 10;
+    int row = i / 10;
+
+    players[i].x = 114 + column * 108;
+    players[i].y = 158 + row * 57;
+  }
+}
+
+void addPlayer(String name, float rating, String club, int age) {
+  players[playerCount] = new Player(name, rating, club, age);
+  playerCount++;
+}
+
+void sortPlayers() {
+  for (int i = 0; i < playerCount - 1; i++) {
+    for (int j = 0; j < playerCount - i - 1; j++) {
+
+      if (players[j].rating < players[j + 1].rating) {
+        Player temporary = players[j];
+        players[j] = players[j + 1];
+        players[j + 1] = temporary;
+      }
     }
-  });
-
-  if (players.size() > 0) {
-    selectedPlayer = players.get(0);
   }
 }
 
 void draw() {
   background(255);
-  drawHeader();
 
-  for (int i = 0; i < players.size(); i++) {
-    Player p = players.get(i);
-    p.update();
-    p.display(i);
+  // Heading
+  fill(25);
+  textAlign(CENTER);
+  textSize(27);
+  text("GERMAN FOOTBALL PLAYER RATINGS", width / 2, 42);
+
+  fill(120);
+  textSize(13);
+  text("", width / 2, 70);
+
+  stroke(235);
+  strokeWeight(1);
+  line(55, 100, 1145, 100);
+
+  for (int i = 0; i < playerCount; i++) {
+    players[i].update();
+    players[i].display();
   }
 
   drawInformationPanel();
-  drawFooter();
-}
 
-void drawHeader() {
-  fill(28, 35, 48);
-  textAlign(LEFT, BASELINE);
-  textSize(25);
-  text("PLAYER RATINGS", 55, 48);
-
-  fill(110);
-  textSize(12);
-  text("100 FOOTBALLERS  /  RANKED BY AVERAGE RATING", 57, 72);
-
-  stroke(225);
-  line(55, 91, 1045, 91);
-
-  fill(90);
+  fill(150);
   textSize(11);
-  text("HIGHEST RATED", 55, 119);
-  textAlign(RIGHT);
-  text("LOWEST RATED", 1045, 119);
-  textAlign(LEFT);
+  textAlign(CENTER);
+  text("CLICK A STAR TO DISCOVER A PLAYER", width / 2, 880);
 }
 
 void drawInformationPanel() {
-  // A simple information card keeps the selected player's data readable.
-  noStroke();
-  fill(247, 248, 250);
-  rect(55, 610, 990, 135, 12);
+  stroke(225);
+  strokeWeight(1);
+  fill(250);
+  rect(55, 715, 1090, 135, 12);
 
-  fill(120);
-  textSize(10);
-  textAlign(LEFT);
-  text("SELECTED PLAYER  /  CLICK ANOTHER STAR TO EXPLORE", 78, 635);
+  textAlign(CENTER);
 
   if (selectedPlayer == null) {
-    fill(40);
-    textSize(16);
-    text("Select a star to view a player.", 78, 680);
-    return;
+    fill(80);
+    textSize(18);
+    text("Select a player", width / 2, 765);
+
+    fill(140);
+    textSize(13);
+    text("Click any spinning star to reveal their information",
+      width / 2, 800);
+  } else {
+    fill(35);
+    textSize(23);
+    text(selectedPlayer.name, width / 2, 753);
+
+    fill(190, 145, 35);
+    textSize(20);
+    text("Rating: " + nf(selectedPlayer.rating, 0, 2),
+      width / 2, 786);
+
+    fill(80);
+    textSize(14);
+    text("Club: " + selectedPlayer.club +
+      "     |     Age: " + selectedPlayer.age,
+      width / 2, 817);
   }
-
-  fill(30, 38, 52);
-  textSize(23);
-  text(selectedPlayer.name, 78, 674);
-
-  fill(85);
-  textSize(13);
-  text(selectedPlayer.club + "    |    " + selectedPlayer.position +
-       "    |    Age " + selectedPlayer.age, 78, 704);
-
-  fill(190, 135, 25);
-  textSize(19);
-  text("★  " + nf(selectedPlayer.rating, 1, 2), 78, 730);
-
-  // Rank is calculated from the already sorted list.
-  int rank = players.indexOf(selectedPlayer) + 1;
-  fill(100);
-  textSize(11);
-  textAlign(RIGHT);
-  text("RANK  " + rank + " / 100", 1018, 704);
-  textAlign(LEFT);
-}
-
-void drawFooter() {
-  fill(145);
-  textSize(10);
-  textAlign(LEFT);
-  text("SCAMPER: MODIFY  •  COMBINE  •  REARRANGE", 56, 777);
-  textAlign(RIGHT);
-  text("Animated data stars  /  Click to discover", 1044, 777);
-  textAlign(LEFT);
 }
 
 void mousePressed() {
-  for (int i = 0; i < players.size(); i++) {
-    Player p = players.get(i);
-    if (p.isMouseOver()) {
-      selectedPlayer = p;
+  for (int i = 0; i < playerCount; i++) {
+    if (players[i].isMouseOver(mouseX, mouseY)) {
+      selectedPlayer = players[i];
       break;
     }
   }
 }
 
-void addPlayers() {
-  // The 100 player records from DATA.docx.
-  players.add(new Player("L. Karl", 7.12f, "Bayern Munich", "AM/RW", 18));
-  players.add(new Player("J. Kimmich", 7.87f, "Bayern Munich", "DM/RB", 31));
-  players.add(new Player("A. Pavlovic", 7.82f, "Bayern Munich", "DM/CM", 22));
-  players.add(new Player("N. Brown", 7.07f, "Bayern Munich", "LB/LW/AM", 23));
-  players.add(new Player("J. Tah", 7.44f, "Bayern Munich", "CB", 30));
-  players.add(new Player("M. Neuer", 7.01f, "Bayern Munich", "GK", 40));
-  players.add(new Player("J. Urbig", 6.87f, "Bayern Munich", "GK", 23));
-  players.add(new Player("T. Bischof", 7.38f, "Bayern Munich", "DM/CM", 21));
-  players.add(new Player("M. Beier", 6.88f, "Borussia Dortmund", "AM/ST/LW", 24));
-  players.add(new Player("N. Schlotterbeck", 7.43f, "Borussia Dortmund", "CB", 27));
-  players.add(new Player("W. Anton", 7.38f, "Borussia Dortmund", "CB", 30));
-  players.add(new Player("F. Nmecha", 7.47f, "Borussia Dortmund", "DM/CM", 26));
-  players.add(new Player("D. Raum", 7.49f, "RB Leipzig", "LB", 28));
-  players.add(new Player("B. Henrichs", 6.75f, "RB Leipzig", "RB", 29));
-  players.add(new Player("R. Baku", 7.06f, "RB Leipzig", "RB", 28));
-  players.add(new Player("B. Gruda", 7.57f, "RB Leipzig", "RW/AM", 22));
-  players.add(new Player("J. Burkardt", 7.64f, "Eintracht Frankfurt", "ST", 26));
-  players.add(new Player("Y. Ebnoutalib", 7.59f, "Eintracht Frankfurt", "ST", 23));
-  players.add(new Player("R. Reitz", 6.79f, "RB Leipzig", "DM/CM/AM", 24));
-  players.add(new Player("E. Baum", 6.91f, "Eintracht Frankfurt", "RB/LB", 21));
-  players.add(new Player("N. Atubolu", 7.05f, "Eintracht Frankfurt", "GK", 24));
-  players.add(new Player("R. Koch", 7.31f, "Eintracht Frankfurt", "CB", 30));
-  players.add(new Player("M. Götze", 7.17f, "Eintracht Frankfurt", "AM", 34));
-  players.add(new Player("D. Seimen", 6.78f, "VfB Stuttgart", "GK", 21));
-  players.add(new Player("A. Stiller", 7.24f, "VfB Stuttgart", "DM/CM", 25));
-  players.add(new Player("J. Leweling", 6.72f, "VfB Stuttgart", "RW", 25));
-  players.add(new Player("C. Fuhrich", 7.27f, "VfB Stuttgart", "LW", 28));
-  players.add(new Player("G. Promel", 6.94f, "VfB Stuttgart", "DM/CM", 31));
-  players.add(new Player("M. Mittelstadt", 7.88f, "VfB Stuttgart", "LB", 29));
-  players.add(new Player("J. Chabot", 7.34f, "VfB Stuttgart", "CB", 28));
-  players.add(new Player("F. Jeltsch", 6.83f, "VfB Stuttgart", "CB", 20));
-  players.add(new Player("N. Fullkrug", 7.86f, "Werder Bremen", "ST", 33));
-  players.add(new Player("P. Tietz", 7.44f, "Mainz 05", "ST", 29));
-  players.add(new Player("M. Krattenmacher", 6.93f, "Elversburg", "LW", 21));
-  players.add(new Player("S. El-mala", 7.31f, "FC Koln", "LW/ST", 20));
-  players.add(new Player("F. Neuhaus", 7.34f, "B. Monchengladbach", "DM/CM/AM", 29));
-  players.add(new Player("H. Behrens", 7.62f, "Augsburg", "LB/LWB", 21));
-  players.add(new Player("P. Treu", 6.84f, "Freiburg", "RB", 26));
-  players.add(new Player("D. Scherhant", 7.12f, "Freiburg", "LW", 24));
-  players.add(new Player("T. Scheller", 7.18f, "Paderborn", "CB", 24));
-  players.add(new Player("F. Dahmen", 7.25f, "Augsburg", "GK", 28));
-  players.add(new Player("F. Keidel", 7.20f, "Elversberg", "DM/RB", 23));
-  players.add(new Player("W. Mohya", 7.07f, "B. Monchengladbach", "AM", 17));
-  players.add(new Player("N. Amiri", 7.39f, "Mainz 05", "CM/AM", 30));
-  players.add(new Player("M. Rosenfelder", 6.75f, "Freiburg", "CB", 23));
-  players.add(new Player("B. Conte", 6.93f, "Hoffenheim", "AM", 23));
-  players.add(new Player("O. Baumann", 6.75f, "Hoffenheim", "GK", 36));
-  players.add(new Player("K. Havertz", 7.00f, "Arsenal", "ST/AM", 27));
-  players.add(new Player("P. Gross", 7.50f, "Brighton", "DM/CM", 35));
-  players.add(new Player("V. Janelt", 7.39f, "Brentford", "DM/CM", 28));
-  players.add(new Player("K. Schade", 6.75f, "Brentford", "LW", 25));
-  players.add(new Player("B. Leno", 6.74f, "Fulham", "GK", 34));
-  players.add(new Player("M. Rohl", 6.94f, "Everton", "RB/RW", 24));
-  players.add(new Player("F. Wirtz", 7.64f, "Liverpool", "AM/LW", 23));
-  players.add(new Player("A. Stach", 6.99f, "Leeds United", "CM/AM", 28));
-  players.add(new Player("M. Thiaw", 7.01f, "Newcastle United", "CB", 25));
-  players.add(new Player("L. Goretzka", 6.67f, "Aston Villa", "DM/AM", 31));
-  players.add(new Player("Y. Bisseck", 7.22f, "Inter Milan", "CB", 26));
-  players.add(new Player("M. Kempf", 6.99f, "Como", "CB", 31));
-  players.add(new Player("R. Gosens", 6.78f, "Schalke", "LB/LWB", 32));
-  players.add(new Player("L. Karius", 6.96f, "Schalke", "GK", 33));
-  players.add(new Player("N. Woltemade", 7.04f, "Juventus", "ST/AM", 24));
-  players.add(new Player("K. Adeyemi", 7.24f, "Barcelona", "RW/LW/ST", 24));
-  players.add(new Player("A. Rudiger", 7.18f, "Real Madrid", "CB", 33));
-  players.add(new Player("K. Trapp", 7.08f, "Paris FC", "GK", 36));
-  players.add(new Player("P. Brunner", 7.20f, "Monaco", "ST", 20));
-  players.add(new Player("T. Kehrer", 7.55f, "Ajax", "CB", 30));
-  players.add(new Player("J. Brandt", 7.39f, "Ajax", "AM/CM", 30));
-  players.add(new Player("M. ter Stegen", 7.25f, "Ajax", "GK", 34));
-  players.add(new Player("A. Nubel", 6.48f, "Beşiktaş", "GK", 30));
-  players.add(new Player("K. Demirbay", 7.26f, "Kasimpasa", "DM", 33));
-  players.add(new Player("L. Sane", 6.49f, "Galatasaray", "RW", 30));
-  players.add(new Player("I. Gundogan", 6.35f, "Galatasaray", "DM/CM/AM", 36));
-  players.add(new Player("Y. Moukoko", 6.40f, "Corum FK", "ST", 22));
-  players.add(new Player("N. Tresoldi", 7.67f, "Club Brugge", "ST", 22));
-  players.add(new Player("M. Reus", 7.31f, "LA Galaxy", "AM", 37));
-  players.add(new Player("T. Muller", 7.31f, "Vancouver Whitecaps", "AM", 37));
-  players.add(new Player("T. Werner", 7.01f, "San Jose Earthquakes", "LW/ST", 30));
-  players.add(new Player("J. Draxler", 7.52f, "Al-Ahli", "LW/AM", 33));
-  players.add(new Player("M. Ginter", 7.40f, "Freiburg", "CB", 32));
-  players.add(new Player("N. Noll", 7.46f, "Paderborn", "GK", 23));
-  players.add(new Player("L. Curda", 7.27f, "Paderborn", "RWB/RM", 25));
-  players.add(new Player("M. Eggestein", 7.28f, "Freiburg", "DM", 30));
-  players.add(new Player("M. Schwabe", 7.35f, "FC Koln", "GK", 31));
-  players.add(new Player("M. Wolf", 7.32f, "Augsburg", "RWB", 31));
-  players.add(new Player("J. Beste", 7.05f, "Freiburg", "RW", 27));
-  players.add(new Player("T. Krauss", 7.25f, "FC Koln", "CM/DM", 25));
-  players.add(new Player("M. Backhaus", 6.80f, "Freiburg", "GK", 22));
-  players.add(new Player("A. Knauff", 7.39f, "Eintracht Frankfurt", "RB", 24));
-  players.add(new Player("Y. Engelhardt", 7.04f, "Freiburg", "DM", 25));
-  players.add(new Player("T. Becker", 7.10f, "Schalke", "RB", 29));
-  players.add(new Player("J. Vagnoman", 7.15f, "VfB Stuttgart", "RB", 25));
-  players.add(new Player("M. Hannes", 7.15f, "Paderborn", "CB", 22));
-  players.add(new Player("M. Bulter", 7.14f, "FC Koln", "ST", 33));
-  players.add(new Player("J. Horst", 7.12f, "Paderborn", "RB/CB", 24));
-  players.add(new Player("A. Kade", 7.16f, "Augsburg", "AM", 22));
-  players.add(new Player("F. Reese", 7.92f, "Wolfsburg", "LW", 29));
-  players.add(new Player("J. Krahl", 7.93f, "Kaiserslautern", "GK", 26));
-  players.add(new Player("R. Fellhauer", 7.18f, "Augsburg", "RWB/DM/AM", 28));
-  players.add(new Player("A. Pieper", 6.99f, "Werder Bremen", "CB", 28));
-}
 
 class Player {
+
   String name;
   float rating;
   String club;
-  String position;
   int age;
-  float angle;
-  float spinSpeed;
-  float x, y;
 
-  Player(String playerName, float playerRating, String playerClub,
-         String playerPosition, int playerAge) {
+  float x;
+  float y;
+  float rotation;
+  float spinSpeed;
+
+  Player(String playerName, float playerRating,
+         String playerClub, int playerAge) {
+
     name = playerName;
     rating = playerRating;
     club = playerClub;
-    position = playerPosition;
     age = playerAge;
-    angle = random(TWO_PI);
-    spinSpeed = random(0.008, 0.025);
+
+    rotation = random(TWO_PI);
+    spinSpeed = random(0.012, 0.035);
   }
 
   void update() {
-    angle += spinSpeed;
+    rotation += spinSpeed;
   }
 
-  void display(int rank) {
-    int column = rank % 10;
-    int row = rank / 10;
-    x = gridLeft + column * cellW + cellW / 2;
-    y = gridTop + row * cellH;
-
-    boolean hovering = isMouseOver();
-    boolean selected = (this == selectedPlayer);
+  void display() {
 
     pushMatrix();
     translate(x, y);
-    rotate(angle);
+    rotate(rotation);
 
-    float outerRadius = map(rating, 6.3, 8.0, 12, 16);
-    if (selected || hovering) {
-      outerRadius += 3;
-    }
-
-    if (rating >= 7.7) {
-      fill(224, 166, 48);
-    } else if (rating >= 7.2) {
-      fill(91, 145, 190);
+    if (selectedPlayer == this) {
+      fill(230, 160, 35);
+      stroke(170, 110, 20);
+      strokeWeight(2);
     } else {
-      fill(170, 178, 188);
+      fill(245, 205, 95);
+      stroke(205, 160, 45);
+      strokeWeight(1.2);
     }
 
-    if (selected) {
-      fill(226, 145, 35);
+    beginShape();
+
+    for (int i = 0; i < 10; i++) {
+      float angle = -HALF_PI + i * TWO_PI / 10;
+
+      float radius;
+
+      if (i % 2 == 0) {
+        radius = 21;
+      } else {
+        radius = 9;
+      }
+
+      float starX = cos(angle) * radius;
+      float starY = sin(angle) * radius;
+
+      vertex(starX, starY);
     }
 
-    noStroke();
-    drawStar(0, 0, outerRadius * 0.48, outerRadius, 5);
+    endShape(CLOSE);
+
     popMatrix();
 
-    fill(75);
+    fill(110);
     textAlign(CENTER);
-    textSize(9);
-    text(nf(rating, 1, 2), x, y + 23);
+    textSize(10);
 
-    if (selected || hovering) {
-      noFill();
-      stroke(226, 145, 35);
-      strokeWeight(1);
-      ellipse(x, y, 35, 35);
-      noStroke();
-    }
+    int rank = getRank();
+    text(rank, x, y + 34);
   }
 
-  void drawStar(float cx, float cy, float innerRadius,
-                float outerRadius, int points) {
-    beginShape();
-    for (int i = 0; i < points * 2; i++) {
-      float angle = -HALF_PI + i * PI / points;
-      float radius;
-      if (i % 2 == 0) {
-        radius = outerRadius;
-      } else {
-        radius = innerRadius;
+  int getRank() {
+    for (int i = 0; i < playerCount; i++) {
+      if (players[i] == this) {
+        return i + 1;
       }
-      float sx = cx + cos(angle) * radius;
-      float sy = cy + sin(angle) * radius;
-      vertex(sx, sy);
     }
-    endShape(CLOSE);
+    return 0;
   }
 
-  boolean isMouseOver() {
-    int column = players.indexOf(this) % 10;
-    int row = players.indexOf(this) / 10;
-    float starX = gridLeft + column * cellW + cellW / 2;
-    float starY = gridTop + row * cellH;
-    return dist(mouseX, mouseY, starX, starY) < 20;
+  boolean isMouseOver(float mouseX, float mouseY) {
+    return dist(mouseX, mouseY, x, y) < 25;
   }
 }
