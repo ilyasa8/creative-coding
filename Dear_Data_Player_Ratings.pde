@@ -1,7 +1,3 @@
-// Dear Data: 100 Football Player Ratings
-// Processing 4 - Java mode
-// Click any star to inspect that player.
-
 import java.util.Collections;
 import java.util.Comparator;
 
