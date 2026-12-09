@@ -21,7 +21,6 @@ void setup() {
   textFont(createFont("Arial", 14));
   addPlayers();
 
-  // Sort from the highest rating to the lowest rating.
   Collections.sort(players, new Comparator<Player>() {
     public int compare(Player a, Player b) {
       return Float.compare(b.rating, a.rating);
@@ -37,7 +36,6 @@ void draw() {
   background(255);
   drawHeader();
 
-  // Each object updates and draws its own star.
   for (int i = 0; i < players.size(); i++) {
     Player p = players.get(i);
     p.update();
@@ -120,7 +118,6 @@ void drawFooter() {
 }
 
 void mousePressed() {
-  // Check each player's star to see whether it was clicked.
   for (int i = 0; i < players.size(); i++) {
     Player p = players.get(i);
     if (p.isMouseOver()) {
@@ -256,7 +253,6 @@ class Player {
   }
 
   void update() {
-    // Every star has its own rotation speed.
     angle += spinSpeed;
   }
 
@@ -294,7 +290,6 @@ class Player {
     drawStar(0, 0, outerRadius * 0.48, outerRadius, 5);
     popMatrix();
 
-    // The rating underneath each star makes the ranking meaningful.
     fill(75);
     textAlign(CENTER);
     textSize(9);
